@@ -4,7 +4,7 @@ Una bolsa de trabajo personal: busca vacantes sola, explica qué tanto te quedan
 
 **[Abrir la bolsa en vivo](https://ivetteperezp.github.io/jobhunter-ia/)**
 
-![Vacante con lo que cumples en verde y lo que te falta en rosa](capturas/vacante.png)
+![Vacantes junior reales con su puntaje](capturas/vacante.png)
 
 ## El problema
 
