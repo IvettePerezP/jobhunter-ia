@@ -7,10 +7,10 @@
 <meta name="description" content="Busca vacantes, explica qué tanto te quedan y prepara tu CV y tu carta. Tú la envías.">
 <meta name="theme-color" content="#54164a">
 <link rel="icon" href="web/icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="web/estilo.css?v=0670a618">
+<link rel="stylesheet" href="web/estilo.css?v=92a2d3e7">
 </head>
 <body>
-<p id="cinta" hidden>Vacantes reales, buscadas en este momento. Tu perfil solo se guarda en este navegador.</p>
+<p id="cinta" hidden>Vacantes reales, buscadas en este momento. Tu CV no sale de este navegador.</p>
 <header>
   <h1>JobHunter IA</h1>
   <p id="cuenta" role="status">Cargando…</p>
@@ -18,8 +18,9 @@
 </header>
 <main>
   <section id="lista" aria-label="Vacantes">
-    <label>Ver<select id="filtro"><option value="junior">Junior para ti</option><option value="buenas">Todas las que te quedan</option><option value="bajas">Puntaje bajo</option><option value="no">No cumplen</option><option value="enviada">Enviadas</option><option value="fuera">Descartadas</option></select></label>
     <details id="perfil" hidden><summary>Ajusta tu perfil</summary></details>
+    <details id="otras" hidden></details>
+    <label>Ver<select id="filtro"><option value="junior">Junior para ti</option><option value="buenas">Todas las que te quedan</option><option value="bajas">Puntaje bajo</option><option value="no">No cumplen</option><option value="enviada">Enviadas</option><option value="fuera">Descartadas</option></select></label>
     <ul id="vacantes"></ul>
   </section>
   <article id="detalle" tabindex="-1"></article>
@@ -35,6 +36,6 @@
   <p class="error" role="alert"></p>
   <div class="fila"><button type="button" id="cerrar">Cancelar</button><button class="fuerte">Calificar vacante</button></div>
 </form></dialog>
-<script type="module" src="web/app.js?v=4e28f07a"></script>
+<script type="module" src="web/app.js?v=88163acd"></script>
 </body>
 </html>
