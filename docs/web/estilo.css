@@ -25,6 +25,7 @@ main{display:grid;grid-template-columns:21rem minmax(0,1fr);gap:1.5rem;padding-t
 #vacantes b{line-height:1.25}#vacantes span{color:var(--gris);font-size:.95rem;grid-column:1}
 #vacantes i{font:900 1.4rem/1 Grotesca,sans-serif;grid-row:1/3;grid-column:2;align-self:center;font-variant-numeric:tabular-nums}
 #vacantes p{padding:.75rem;color:var(--gris)}
+.uno>li{grid-template-columns:1fr!important}.uno>li::before{display:none}#vacantes{max-height:80vh;overflow:auto}#perfil{margin-top:.5rem;border-bottom:1px solid var(--linea)}#perfil[open]{padding-bottom:1rem}summary{font-weight:700;cursor:pointer;padding:.6rem 0}#perfil form{display:grid;gap:.8rem}#perfil fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}#perfil legend{font-weight:700;padding:0 0 .35rem}#perfil fieldset label{display:block;font-weight:400;cursor:pointer}#perfil fieldset input{position:absolute;opacity:0;width:1px;min-height:0;height:1px;padding:0}#perfil fieldset span{display:block;padding:.3rem .6rem;border:1px solid var(--gris);border-radius:4px;background:#fff}#perfil fieldset :checked+span{background:var(--verde);border-color:var(--tinta)}#perfil fieldset :focus-visible+span{outline:3px solid var(--tinta);outline-offset:2px}
 #detalle{background:var(--papel);padding:clamp(1.1rem,3vw,2.25rem);border-radius:8px;min-height:60vh;outline:0}
 #detalle>*+*{margin-top:1.25rem}
 .sub{color:var(--gris);margin-top:.35rem!important}
