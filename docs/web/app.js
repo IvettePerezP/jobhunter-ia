@@ -1,7 +1,6 @@
 // Pantalla de JobHunter IA. En GitHub Pages funciona como demo con datos calculados por el mismo motor de Python.
 const $ = (s) => document.querySelector(s);
 const nodo = (tipo, texto = '', clase = '') => Object.assign(document.createElement(tipo), { textContent: texto, className: clase });
-const RAMONA = 'https://ramonaaliadalaboral.com';
 const demo = location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).has('demo');
 const MINIMO = 60;
 let vacantes = [];
@@ -16,7 +15,7 @@ async function api(ruta, datos) {
   if (!r.ok) throw new Error(d.error || 'Algo falló. Intenta de nuevo.');
   return d;
 }
-const CLAVE = 'jobhunter-demo-1';
+const CLAVE = 'jobhunter-demo-2';
 let ejemplos;
 async function servidorDemo(ruta, d) {
   ejemplos ||= await (await fetch('datos.json')).json();
@@ -31,8 +30,8 @@ async function servidorDemo(ruta, d) {
 }
 
 // ---------- Lista ----------
-const cumple = { buenas: (v) => v.estado === 'nueva' && v.puntaje.total >= MINIMO, bajas: (v) => v.estado === 'nueva' && v.puntaje.total < MINIMO && !v.puntaje.bloqueos.length, no: (v) => v.estado === 'nueva' && v.puntaje.bloqueos.length > 0, verificada: (v) => v.estado === 'verificada', enviada: (v) => v.estado === 'enviada', fuera: (v) => ['descartada', 'fraude'].includes(v.estado) };
-const VACIO = { buenas: 'No hay vacantes pendientes. Busca nuevas o agrega una.', verificada: 'Aquí verás las que ya revisaste en Ramona.', enviada: 'Aquí verás las que ya enviaste.' };
+const cumple = { buenas: (v) => v.estado === 'nueva' && v.puntaje.total >= MINIMO, bajas: (v) => v.estado === 'nueva' && v.puntaje.total < MINIMO && !v.puntaje.bloqueos.length, no: (v) => v.estado === 'nueva' && v.puntaje.bloqueos.length > 0, enviada: (v) => v.estado === 'enviada', fuera: (v) => v.estado === 'descartada' };
+const VACIO = { buenas: 'No hay vacantes pendientes. Busca nuevas o agrega una.', enviada: 'Aquí verás las que ya enviaste.' };
 function pintarLista() {
   const ve = vacantes.filter(cumple[$('#filtro').value]);
   $('#vacantes').replaceChildren(...(ve.length ? ve.map((v) => {
@@ -78,24 +77,18 @@ function pintarDetalle() {
   const partes = [cabeza, origen, dl];
   const lado = nodo('div', '', 'lado');
   if (v.puntaje.bloqueos.length) partes.push(nodo('p', `No cumple: ${v.puntaje.bloqueos.join('. ')}.`, 'alto'));
-  if (['descartada', 'fraude'].includes(v.estado)) lado.append(nodo('p', v.estado === 'fraude' ? 'La marcaste como fraude.' : 'La descartaste.', 'alto'), fila(boton('Recuperar', mover('nueva'))));
+  if (v.estado === 'descartada') lado.append(nodo('p', 'La descartaste.', 'alto'), fila(boton('Recuperar', mover('nueva'))));
   else {
-    const lista = v.estado !== 'nueva';
-    const ol = nodo('ol', '', 'pasos');
+    const ol = nodo('ol', '', 'pasos'); const enviada = v.estado === 'enviada';
     const paso = (titulo, clase, ...x) => { const li = nodo('li', '', clase); const d = nodo('div'); d.append(nodo('h3', titulo), ...x); li.append(d); return li; };
-    const datos = `${v.titulo}\n${v.empresa}\n${v.lugar}\n${v.url}\n\n${v.texto}`;
-    ol.append(lista ? paso('Verificada en Ramona', 'hecho') : paso('Revisa si es real', '', nodo('p', 'Copia la vacante y pégala en Ramona.'), fila(boton('Copiar vacante', (e) => copiar(e.currentTarget, datos)), enlace('Abrir Ramona', RAMONA)), fila(boton('Es real', mover('verificada'), 'fuerte'), boton('Es fraude', mover('fraude')), boton('No me interesa', mover('descartada')))));
-    if (lista) {
-      const carta = Object.assign(nodo('textarea'), { rows: 12 }); carta.setAttribute('aria-label', 'Carta de presentación');
-      const nota = nodo('p'); nota.setAttribute('role', 'status');
-      const cargar = async (d) => { try { const r = await api('carta', { id: v.id, ...d }); carta.value = r.texto; nota.textContent = r.quitadas?.length ? `Se quitaron ${r.quitadas.length} frases con datos que no están en tu perfil.` : ''; if (r.ia === false) nota.textContent = 'La IA inventó o cortó demasiado, así que se quedó la carta original.'; } catch (e) { nota.textContent = e.message; } };
-      carta.addEventListener('change', () => cargar({ texto: carta.value })); cargar({});
-      const cv = demo ? enlace('Abrir CV', `cv-${v.id}.html`) : enlace('Abrir CV', `/cv/${v.id}`);
-      const botones = [cv, boton('Copiar carta', (e) => copiar(e.currentTarget, carta.value))];
-      if (!demo) botones.push(boton('Mejorar con IA', async (e) => { const b = e.currentTarget; b.disabled = true; nota.textContent = 'La IA de tu computadora está escribiendo. Puede tardar unos minutos.'; await cargar({ ia: true }); b.disabled = false; }));
-      ol.append(paso('Revisa tus documentos', v.estado === 'enviada' ? 'hecho' : '', carta, nota, fila(...botones)));
-      ol.append(v.estado === 'enviada' ? paso('Enviada por ti', 'hecho', fila(boton('Aún no la envío', mover('verificada')))) : paso('Envíala tú', '', fila(...(demo ? [] : [enlace('Abrir vacante', v.url)]), boton('Ya la envié', mover('enviada'), 'fuerte'))));
-    } else ol.append(paso('Revisa tus documentos', 'espera'), paso('Envíala tú', 'espera'));
+    const carta = Object.assign(nodo('textarea'), { rows: 9 }); carta.setAttribute('aria-label', 'Carta de presentación');
+    const nota = nodo('p'); nota.setAttribute('role', 'status');
+    const cargar = async (d) => { try { const r = await api('carta', { id: v.id, ...d }); carta.value = r.texto; nota.textContent = r.quitadas?.length ? `Se quitaron ${r.quitadas.length} frases con datos que no están en tu perfil.` : ''; if (r.ia === false) nota.textContent = 'La IA inventó o cortó demasiado, así que se quedó la carta original.'; } catch (e) { nota.textContent = e.message; } };
+    carta.addEventListener('change', () => cargar({ texto: carta.value })); cargar({});
+    const botones = [enlace('Abrir CV', demo ? `cv-${v.id}.html` : `/cv/${v.id}`), boton('Copiar carta', (e) => copiar(e.currentTarget, carta.value))];
+    if (!demo) botones.push(boton('Mejorar con IA', async (e) => { const b = e.currentTarget; b.disabled = true; nota.textContent = 'La IA de tu computadora está escribiendo. Puede tardar unos minutos.'; await cargar({ ia: true }); b.disabled = false; }));
+    ol.append(paso('Revisa tu CV y tu carta', enviada ? 'hecho' : '', carta, nota, fila(...botones)));
+    ol.append(enviada ? paso('Enviada por ti', 'hecho', fila(boton('Aún no la envío', mover('nueva')))) : paso('Envíala tú', '', fila(...(demo ? [] : [enlace('Abrir vacante', v.url)]), boton('Ya la envié', mover('enviada'), 'fuerte'), boton('No me interesa', mover('descartada')))));
     lado.append(ol);
   }
   const clave = nodo('p', '', 'clave'); clave.append(nodo('mark', 'Lo cumples', 'bien'), nodo('mark', 'Te falta', 'mal'));

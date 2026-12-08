@@ -1,6 +1,6 @@
 # JobHunter IA
 
-Busca vacantes, explica qué tanto te quedan y prepara tu CV y tu carta. **No envía nada por ti:** tú verificas que la vacante sea real y tú la mandas.
+Busca vacantes, explica qué tanto te quedan y prepara tu CV y tu carta. **No envía nada por ti:** tú revisas los documentos y tú la mandas.
 
 **[Probar la demo](https://ivetteperezp.github.io/jobhunter-ia/)**
 
@@ -15,12 +15,11 @@ Revisar bolsas de trabajo toma horas, y muchas vacantes piden más años, otro p
 - **Puntaje que se explica:** tecnologías, nivel, lugar e inglés, de 0 a 100. Son reglas fijas, así que la misma vacante siempre recibe la misma calificación.
 - **Vacante subrayada:** en verde lo que cumples y en rosa lo que te falta.
 - **Fuentes permitidas:** usa las API públicas de Get on Board, Himalayas y Jobicy. No usa tu sesión ni raspa LinkedIn.
-- **Verificación obligatoria:** no entrega CV ni carta hasta que confirmas que la vacante es real.
 - **CV sin inventos:** cambia el orden según la vacante, pero no reescribe ningún dato.
 - **IA con guardián:** una IA local puede mejorar la carta, y un filtro quita las cifras, tecnologías y contactos que no estén en tu perfil.
 - **n8n:** un flujo busca cada mañana y arma el resumen.
 
-![Carta y pasos después de verificar la vacante](capturas/documentos.png)
+![Carta y pasos para enviar la vacante](capturas/documentos.png)
 
 ## Tecnologías
 
