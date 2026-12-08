@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobHunter IA</title>
+<meta name="description" content="Busca vacantes, explica qué tanto te quedan y prepara tu CV y tu carta. Tú verificas y envías.">
+<meta name="theme-color" content="#54164a">
+<link rel="icon" href="web/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/estilo.css">
+</head>
+<body>
+<p id="cinta" hidden>Demo con vacantes y candidata inventadas. Lo que cambies solo se guarda en este navegador.</p>
+<header>
+  <h1>JobHunter IA</h1>
+  <p id="cuenta" role="status">Cargando…</p>
+  <div><button type="button" id="agregar">Agregar vacante</button><button type="button" id="buscar" class="fuerte">Buscar vacantes</button></div>
+</header>
+<main>
+  <section id="lista" aria-label="Vacantes">
+    <label>Ver<select id="filtro"><option value="buenas">Las que te quedan</option><option value="bajas">Puntaje bajo</option><option value="no">No cumplen</option><option value="verificada">Verificadas, por enviar</option><option value="enviada">Enviadas</option><option value="fuera">Descartadas y fraudes</option></select></label>
+    <ul id="vacantes"></ul>
+  </section>
+  <article id="detalle" tabindex="-1"></article>
+</main>
+<dialog id="d-agregar" aria-labelledby="t-agregar"><form>
+  <h2 id="t-agregar">Agregar vacante</h2>
+  <p>Para las que veas en LinkedIn, OCC u otra página.</p>
+  <label>Enlace<input name="url" type="url" required placeholder="https://"></label>
+  <label>Puesto<input name="titulo" maxlength="160" required></label>
+  <label>Empresa<input name="empresa" maxlength="120"></label>
+  <label>Lugar<input name="lugar" maxlength="160" placeholder="Remoto, México"></label>
+  <label>Descripción completa<textarea name="texto" rows="7" minlength="80" required></textarea></label>
+  <p class="error" role="alert"></p>
+  <div class="fila"><button type="button" id="cerrar">Cancelar</button><button class="fuerte">Calificar vacante</button></div>
+</form></dialog>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>
